@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE — Cart</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="nav-logo">Luxe</a>
+      <ul class="nav-links">
+        <li><a href="index.html"    class="nav-link">Home</a></li>
+        <li><a href="index.html"    class="nav-link">Catalog</a></li>
+        <li><a href="index.html"    class="nav-link">New In</a></li>
+        <li><a href="index.html"    class="nav-link">Sale</a></li>
+        <li><a href="index.html"    class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-action-btn hide-tablet" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="account.html" class="nav-action-btn hide-tablet" aria-label="Profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a href="cart.html" class="nav-action-btn" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="nav-badge">3</span>
+        </a>
+        <button class="nav-burger" aria-label="Menu" aria-expanded="false">
+          <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation">
+  <nav class="mobile-nav-links">
+    <a href="index.html"   class="mobile-link">Home</a>
+    <a href="index.html"   class="mobile-link">Catalog</a>
+    <a href="index.html"   class="mobile-link">New In</a>
+    <a href="cart.html"    class="mobile-link">Cart</a>
+    <a href="account.html" class="mobile-link">Account</a>
+  </nav>
+  <div class="mobile-menu-footer">
+    <div class="mobile-socials">
+      <a href="#" class="mobile-social">In</a>
+      <a href="#" class="mobile-social">Pt</a>
+      <a href="#" class="mobile-social">Tk</a>
+    </div>
+    <div class="mobile-menu-actions">
+      <a href="login.html"   class="btn btn-outline btn-sm">Sign In</a>
+      <a href="cart.html"    class="btn btn-primary btn-sm">Cart</a>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>Cart</span>
+    </nav>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <h1 class="page-title">My Cart</h1>
+      <span style="font-size:.9rem;color:var(--text-2)">3 items</span>
+    </div>
+  </div>
+</div>
+
+<!-- CART CONTENT -->
+<main>
+  <div class="container">
+    <div class="cart-page-layout">
+
+      <!-- Cart items -->
+      <div>
+        <div class="cart-list">
+
+          <!-- Item 1 -->
+          <div class="cart-item">
+            <img src="https://picsum.photos/seed/prod-01/200/267" alt="Oversized Black Blazer" class="cart-item-img">
+            <div class="cart-item-body">
+              <div class="cart-item-meta">
+                <div>
+                  <h3 class="cart-item-name">Oversized Black Blazer</h3>
+                  <p class="cart-item-variant">Size: M &nbsp;·&nbsp; Color: Black</p>
+                </div>
+                <span class="cart-item-price" data-price="139">$139</span>
+              </div>
+              <div class="cart-item-footer">
+                <div class="qty-ctrl">
+                  <button class="qty-btn" data-qty="minus" aria-label="Decrease">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-qty="plus" aria-label="Increase">+</button>
+                </div>
+                <button class="cart-remove" aria-label="Remove item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2v2"/></svg>
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="cart-item">
+            <img src="https://picsum.photos/seed/prod-02/200/267" alt="Midi Dress with Slit" class="cart-item-img">
+            <div class="cart-item-body">
+              <div class="cart-item-meta">
+                <div>
+                  <h3 class="cart-item-name">Midi Dress with Slit</h3>
+                  <p class="cart-item-variant">Size: S &nbsp;·&nbsp; Color: Ivory</p>
+                </div>
+                <span class="cart-item-price" data-price="94">$94</span>
+              </div>
+              <div class="cart-item-footer">
+                <div class="qty-ctrl">
+                  <button class="qty-btn" data-qty="minus" aria-label="Decrease">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-qty="plus" aria-label="Increase">+</button>
+                </div>
+                <button class="cart-remove" aria-label="Remove item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2v2"/></svg>
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="cart-item">
+            <img src="https://picsum.photos/seed/prod-05/200/267" alt="Caramel Wool Coat" class="cart-item-img">
+            <div class="cart-item-body">
+              <div class="cart-item-meta">
+                <div>
+                  <h3 class="cart-item-name">Caramel Wool Coat</h3>
+                  <p class="cart-item-variant">Size: L &nbsp;·&nbsp; Color: Caramel</p>
+                </div>
+                <span class="cart-item-price" data-price="269">$269</span>
+              </div>
+              <div class="cart-item-footer">
+                <div class="qty-ctrl">
+                  <button class="qty-btn" data-qty="minus" aria-label="Decrease">−</button>
+                  <span class="qty-val">1</span>
+                  <button class="qty-btn" data-qty="plus" aria-label="Increase">+</button>
+                </div>
+                <button class="cart-remove" aria-label="Remove item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2v2"/></svg>
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        </div><!-- /.cart-list -->
+
+        <!-- Continue shopping -->
+        <div style="margin-top:24px">
+          <a href="index.html" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+            Continue Shopping
+          </a>
+        </div>
+      </div>
+
+      <!-- Cart summary -->
+      <aside class="cart-summary">
+        <h2 class="summary-heading">Order Summary</h2>
+
+        <div class="summary-line">
+          <span class="label">Items (3)</span>
+          <strong id="cart-subtotal">$502</strong>
+        </div>
+        <div class="summary-line">
+          <span class="label">Discount</span>
+          <strong style="color:var(--rose)">−$22</strong>
+        </div>
+        <div class="summary-line">
+          <span class="label">Shipping</span>
+          <strong>$5</strong>
+        </div>
+
+        <div class="promo-row">
+          <input type="text" class="form-input" placeholder="Promo code">
+          <button class="btn btn-outline btn-sm">Apply</button>
+        </div>
+
+        <div class="summary-line total">
+          <span class="label">Total</span>
+          <strong id="cart-total">$485</strong>
+        </div>
+
+        <a href="checkout.html" class="btn btn-primary btn-full btn-lg" style="margin-bottom:12px">
+          Checkout
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+        </a>
+
+        <div style="margin-top:16px">
+          <div class="info-card" style="margin-bottom:10px">
+            <span class="info-card-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/></svg>
+            </span>
+            <div>
+              <p class="info-card-title">Free Shipping</p>
+              <p class="info-card-text">On orders over $50</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-card-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></svg>
+            </span>
+            <div>
+              <p class="info-card-title">30-Day Returns</p>
+              <p class="info-card-text">No questions asked</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Luxe</div>
+        <p class="footer-desc">Premium fashion for the modern woman.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social">In</a>
+          <a href="#" class="footer-social">Pt</a>
+          <a href="#" class="footer-social">Tk</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Shop</p>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="index.html" class="footer-link">Catalog</a></li>
+          <li><a href="cart.html"  class="footer-link">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Info</p>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">About Us</a></li>
+          <li><a href="#" class="footer-link">Shipping</a></li>
+          <li><a href="#" class="footer-link">Returns</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Account</p>
+        <ul class="footer-links">
+          <li><a href="login.html"    class="footer-link">Sign In</a></li>
+          <li><a href="account.html"  class="footer-link">My Account</a></li>
+          <li><a href="checkout.html" class="footer-link">Checkout</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 LUXE. All rights reserved.</p>
+      <div class="footer-pay-icons">
+        <span class="pay-icon">Visa</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">Amex</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

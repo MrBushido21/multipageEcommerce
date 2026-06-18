@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE — My Account</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .address-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border-2);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      position: relative;
+      transition: border-color var(--mid);
+    }
+    .address-card.default { border-color: var(--primary); }
+    .address-card-actions {
+      position: absolute;
+      top: 14px; right: 14px;
+      display: flex;
+      gap: 6px;
+    }
+    .address-card-btn {
+      padding: 5px 12px;
+      border-radius: var(--r-full);
+      font-size: .72rem;
+      font-weight: 600;
+      background: var(--surface-3);
+      border: 1px solid var(--border-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all var(--fast);
+    }
+    .address-card-btn:hover { color: var(--primary); border-color: var(--primary); }
+    .address-title { font-weight: 700; margin-bottom: 6px; font-size: .9rem; }
+    .address-text  { font-size: .83rem; color: var(--text-2); line-height: 1.6; }
+    .default-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-dim);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: var(--r-full);
+      margin-bottom: 8px;
+    }
+    .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 768px) { .wishlist-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .wishlist-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="nav-logo">Luxe</a>
+      <ul class="nav-links">
+        <li><a href="index.html"    class="nav-link">Home</a></li>
+        <li><a href="index.html"    class="nav-link">Catalog</a></li>
+        <li><a href="index.html"    class="nav-link">New In</a></li>
+        <li><a href="index.html"    class="nav-link">Sale</a></li>
+        <li><a href="account.html"  class="nav-link active">Account</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-action-btn hide-tablet" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="cart.html" class="nav-action-btn" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="nav-badge">3</span>
+        </a>
+        <button class="nav-burger" aria-label="Menu" aria-expanded="false">
+          <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" role="dialog" aria-modal="true">
+  <nav class="mobile-nav-links">
+    <a href="index.html"   class="mobile-link">Home</a>
+    <a href="index.html"   class="mobile-link">Catalog</a>
+    <a href="cart.html"    class="mobile-link">Cart</a>
+    <a href="account.html" class="mobile-link">Account</a>
+    <a href="login.html"   class="mobile-link">Sign Out</a>
+  </nav>
+  <div class="mobile-menu-footer">
+    <div class="mobile-socials">
+      <a href="#" class="mobile-social">In</a>
+      <a href="#" class="mobile-social">Pt</a>
+      <a href="#" class="mobile-social">Tk</a>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>My Account</span>
+    </nav>
+    <h1 class="page-title">My Account</h1>
+  </div>
+</div>
+
+<!-- ACCOUNT LAYOUT -->
+<main>
+  <div class="container">
+    <div class="account-layout">
+
+      <!-- Sidebar -->
+      <aside class="account-sidebar">
+        <div class="account-avatar">
+          A
+          <div class="avatar-badge"></div>
+        </div>
+        <p class="account-name">Anna Johnson</p>
+        <p class="account-email">anna@example.com</p>
+
+        <nav class="account-nav" aria-label="Account navigation">
+          <button class="acc-nav-item active" data-panel="overview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </button>
+          <button class="acc-nav-item" data-panel="orders">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+            My Orders
+          </button>
+          <button class="acc-nav-item" data-panel="wishlist">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Wishlist
+          </button>
+          <button class="acc-nav-item" data-panel="addresses">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Addresses
+          </button>
+          <div class="acc-nav-divider"></div>
+          <button class="acc-nav-item" data-panel="profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Profile
+          </button>
+          <button class="acc-nav-item" data-panel="settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </button>
+          <div class="acc-nav-divider"></div>
+          <a href="login.html" class="acc-nav-item" style="color:var(--rose)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main content -->
+      <div class="account-main">
+
+        <!-- Tab bar -->
+        <div class="acc-tab-bar" role="tablist">
+          <button class="acc-tab active" data-target="tab-overview"  role="tab">Overview</button>
+          <button class="acc-tab"        data-target="tab-orders"    role="tab">Orders</button>
+          <button class="acc-tab"        data-target="tab-wishlist"  role="tab">Wishlist</button>
+          <button class="acc-tab"        data-target="tab-profile"   role="tab">Profile</button>
+        </div>
+
+        <!-- ─── Overview ─── -->
+        <div class="acc-panel active" id="tab-overview">
+          <div class="stats-grid">
+            <div class="stat-card reveal">
+              <div class="stat-num">12</div>
+              <div class="stat-lbl">Orders</div>
+            </div>
+            <div class="stat-card reveal">
+              <div class="stat-num">8</div>
+              <div class="stat-lbl">Saved</div>
+            </div>
+            <div class="stat-card reveal">
+              <div class="stat-num">Gold</div>
+              <div class="stat-lbl">Status</div>
+            </div>
+          </div>
+
+          <!-- Last order -->
+          <div style="margin-bottom:24px">
+            <h3 style="font-size:.9rem;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">Latest Order</h3>
+            <div class="order-card">
+              <div class="order-head">
+                <div>
+                  <p class="order-id"># LUXE-2026-0041</p>
+                  <p class="order-date">June 8, 2026 · 3 items</p>
+                </div>
+                <span class="order-status s-shipping">Shipping</span>
+              </div>
+              <div class="order-imgs">
+                <img src="https://picsum.photos/seed/prod-01/120/150" class="order-img" alt="">
+                <img src="https://picsum.photos/seed/prod-02/120/150" class="order-img" alt="">
+                <img src="https://picsum.photos/seed/prod-03/120/150" class="order-img" alt="">
+              </div>
+              <div class="order-foot">
+                <span class="order-total">$502</span>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn-ghost btn-sm">Details</button>
+                  <button class="btn btn-outline btn-sm">Track</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Promo card -->
+          <div style="background:linear-gradient(135deg,var(--surface-2),var(--surface-3));border:1px solid var(--border-2);border-radius:var(--r-xl);padding:24px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center">
+            <div>
+              <p style="font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Just for you</p>
+              <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.4rem;font-weight:700;margin-bottom:6px">15% Off<br>your next order</h3>
+              <p style="font-size:.82rem;color:var(--text-2);margin-bottom:14px">Promo code valid until June 30, 2026</p>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <code style="background:var(--surface-3);border:1.5px dashed var(--primary);border-radius:var(--r-md);padding:8px 16px;font-size:.9rem;font-weight:700;color:var(--primary);letter-spacing:.08em">LUXE15</code>
+                <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('LUXE15')">Copy</button>
+              </div>
+            </div>
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1" opacity=".3"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div>
+        </div>
+
+        <!-- ─── Orders ─── -->
+        <div class="acc-panel" id="tab-orders">
+          <div class="order-card reveal">
+            <div class="order-head">
+              <div><p class="order-id"># LUXE-2026-0041</p><p class="order-date">June 8, 2026</p></div>
+              <span class="order-status s-shipping">Shipping</span>
+            </div>
+            <div class="order-imgs">
+              <img src="https://picsum.photos/seed/prod-01/120/150" class="order-img" alt="">
+              <img src="https://picsum.photos/seed/prod-02/120/150" class="order-img" alt="">
+              <img src="https://picsum.photos/seed/prod-05/120/150" class="order-img" alt="">
+            </div>
+            <div class="order-foot">
+              <span class="order-total">$502</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-ghost btn-sm">Details</button>
+                <button class="btn btn-outline btn-sm">Track</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-card reveal">
+            <div class="order-head">
+              <div><p class="order-id"># LUXE-2026-0038</p><p class="order-date">June 1, 2026</p></div>
+              <span class="order-status s-delivered">Delivered</span>
+            </div>
+            <div class="order-imgs">
+              <img src="https://picsum.photos/seed/prod-03/120/150" class="order-img" alt="">
+              <img src="https://picsum.photos/seed/prod-04/120/150" class="order-img" alt="">
+            </div>
+            <div class="order-foot">
+              <span class="order-total">$133</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-ghost btn-sm">Details</button>
+                <button class="btn btn-primary btn-sm">Reorder</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-card reveal">
+            <div class="order-head">
+              <div><p class="order-id"># LUXE-2026-0031</p><p class="order-date">May 18, 2026</p></div>
+              <span class="order-status s-delivered">Delivered</span>
+            </div>
+            <div class="order-imgs">
+              <img src="https://picsum.photos/seed/best-01/120/150" class="order-img" alt="">
+            </div>
+            <div class="order-foot">
+              <span class="order-total">$78</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-ghost btn-sm">Details</button>
+                <button class="btn btn-primary btn-sm">Reorder</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-card reveal">
+            <div class="order-head">
+              <div><p class="order-id"># LUXE-2026-0024</p><p class="order-date">May 2, 2026</p></div>
+              <span class="order-status s-cancelled">Cancelled</span>
+            </div>
+            <div class="order-imgs">
+              <img src="https://picsum.photos/seed/best-02/120/150" class="order-img" alt="">
+              <img src="https://picsum.photos/seed/best-03/120/150" class="order-img" alt="">
+            </div>
+            <div class="order-foot">
+              <span class="order-total">$212</span>
+              <button class="btn btn-ghost btn-sm">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── Wishlist ─── -->
+        <div class="acc-panel" id="tab-wishlist">
+          <div class="wishlist-grid">
+            <article class="product-card reveal">
+              <div class="product-img-wrap">
+                <img src="https://picsum.photos/seed/prod-06/400/530" alt="">
+                <button class="product-fav active" aria-label="Remove from wishlist">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Skirts</p>
+                <h3 class="product-name">Leather Mini Skirt</h3>
+                <div class="product-price-row"><span class="price-now">$106</span></div>
+                <button class="btn-add-cart">Add to Cart</button>
+              </div>
+            </article>
+            <article class="product-card reveal">
+              <div class="product-img-wrap">
+                <img src="https://picsum.photos/seed/best-01/400/530" alt="">
+                <button class="product-fav active" aria-label="Remove from wishlist">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Blouses</p>
+                <h3 class="product-name">Ivory Silk Blouse</h3>
+                <div class="product-price-row"><span class="price-now">$78</span></div>
+                <button class="btn-add-cart">Add to Cart</button>
+              </div>
+            </article>
+            <article class="product-card reveal">
+              <div class="product-img-wrap">
+                <img src="https://picsum.photos/seed/best-03/400/530" alt="">
+                <button class="product-fav active" aria-label="Remove from wishlist">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Knitwear</p>
+                <h3 class="product-name">Oversized Sweater</h3>
+                <div class="product-price-row"><span class="price-now">$121</span></div>
+                <button class="btn-add-cart">Add to Cart</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ─── Profile ─── -->
+        <div class="acc-panel" id="tab-profile">
+          <div class="profile-grid">
+            <div class="profile-section">
+              <p class="profile-section-title">Personal Info</p>
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-input" value="Anna">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-input" value="Johnson">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" class="form-input" value="1993-03-15">
+              </div>
+              <button class="btn btn-primary btn-sm">Save</button>
+            </div>
+            <div class="profile-section">
+              <p class="profile-section-title">Contacts</p>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" value="anna@example.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input type="tel" class="form-input" value="+1 (555) 123-4567">
+              </div>
+              <button class="btn btn-primary btn-sm">Save</button>
+            </div>
+            <div class="profile-section full">
+              <p class="profile-section-title">Change Password</p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Current Password</label>
+                  <input type="password" class="form-input" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">New Password</label>
+                  <input type="password" class="form-input" placeholder="••••••••">
+                </div>
+              </div>
+              <button class="btn btn-outline">Change Password</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /account-main -->
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Luxe</div>
+        <p class="footer-desc">Premium fashion for the modern woman.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social">In</a>
+          <a href="#" class="footer-social">Pt</a>
+          <a href="#" class="footer-social">Tk</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Shop</p>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="index.html" class="footer-link">Catalog</a></li>
+          <li><a href="cart.html"  class="footer-link">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Info</p>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">About Us</a></li>
+          <li><a href="#" class="footer-link">Shipping</a></li>
+          <li><a href="#" class="footer-link">Returns</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Account</p>
+        <ul class="footer-links">
+          <li><a href="login.html"    class="footer-link">Sign In</a></li>
+          <li><a href="account.html"  class="footer-link">My Account</a></li>
+          <li><a href="checkout.html" class="footer-link">Checkout</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 LUXE. All rights reserved.</p>
+      <div class="footer-pay-icons">
+        <span class="pay-icon">Visa</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">Amex</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
